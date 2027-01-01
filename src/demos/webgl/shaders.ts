@@ -136,7 +136,7 @@ export function shaderGallery(
     );
 
     // One triangle that covers the whole viewport.
-    const buffer = gl.createBuffer();
+    const buffer = gl.createBuffer()!;
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 

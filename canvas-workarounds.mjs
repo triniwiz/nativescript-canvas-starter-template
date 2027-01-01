@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { getCliFlags } from '@nativescript/vite';
 
 /**
  * Dev server only. The HMR deps bundle points a package's own dynamic imports at extensionless
@@ -35,4 +36,25 @@ export function dynamicImportsToEsm() {
       });
     },
   };
+}
+
+/**
+ * @nativescript/canvas-polyfill loads @valor/nativescript-websockets where the runtime has no
+ * WebSocket. Only iOS and Android need it: the Windows, Linux and HarmonyOS runtimes have their own,
+ * and the plugin has no files for them, so bundling it fails ("Could not resolve './bridge'"). This
+ * swaps in an empty module there.
+ *
+ * @returns {import('vite').Alias[]}
+ */
+export function websocketPluginAlias() {
+  const { ios, visionos, tvos, android } = getCliFlags();
+  if (ios || visionos || tvos || android) {
+    return [];
+  }
+  return [
+    {
+      find: /^@valor\/nativescript-websockets(\/.*)?$/,
+      replacement: path.resolve(import.meta.dirname, 'no-websocket-plugin.mjs'),
+    },
+  ];
 }
