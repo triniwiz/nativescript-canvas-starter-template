@@ -8,7 +8,7 @@ Tailwind CSS v4.
 
 ## Prerequisites
 
-> NativeScript for Windows and Linux is in alpha. Expect rough edges.
+> NativeScript for Windows and Linux is in beta. Expect rough edges.
 
 To run on Windows you need the following. `npx ns doctor windows` checks them.
 
@@ -123,13 +123,17 @@ The home screen links to one page per renderer. Each page has its own folder in
 
 These can be removed once the fixes are released:
 
-- `@nativescript/core` and `@nativescript/vite` are installed through pkg.pr.new from
-  [NativeScript/NativeScript#11620](https://github.com/NativeScript/NativeScript/pull/11620),
-  which is the `feat/linux` branch. It builds on `feat/windows`, which includes
-  percentage sizes inside MasonKit layouts.
-- `overrides` pins the `@nativescript/canvas*` packages to `3.0.4`, so their
+- `@nativescript/core`, `@nativescript/vite` and `@nativescript/webpack` are installed through
+  pkg.pr.new from [NativeScript/NativeScript#11839](https://github.com/NativeScript/NativeScript/pull/11839),
+  the `feat/harmonyos` branch. It includes the Windows and Linux platforms, which the releases on
+  npm don't have yet.
+- The NativeScript CLI is pinned to a dev build, which can build for Windows and Linux.
+- `overrides` pins the `@nativescript/canvas*` packages to `3.1.0`, so their
   `"*"` dependencies on each other resolve to the same release.
-- `@nativescript/linux` is pinned to an exact alpha.
+- `@nativescript/windows` and `@nativescript/linux` are pinned to exact betas.
 - `canvas-workarounds.mjs` points PixiJS's dynamic imports at its ES modules
   instead of its CommonJS files during HMR, which would load a second copy
   of PixiJS.
+- `canvas-workarounds.mjs` swaps `@valor/nativescript-websockets` for an empty module everywhere but
+  iOS and Android. The canvas polyfill bundles it on every platform, but it only has files for those
+  two, and the other runtimes have their own `WebSocket`.
